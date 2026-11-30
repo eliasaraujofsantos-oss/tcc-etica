@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Gestão de Vendas</title>
+    <link rel="stylesheet" href="../css/cadastro.css">
+</head>
+<body>
+    <main>
+        <section class="cadastro-container">
+            <h1>Criar conta</h1>
+            <p>Cadastra-se para começar a utilizar o sistema</p>
+
+            <form id="cadastro-form">
+                <label for="nome">Nome completo</label>
+                <input type="text" name="nome" id="nome" placeholder="Digite seu nome completo" required>
+                <label for="email">E-mail</label>
+                <input type="email" name="email" id="email" placeholder="Digite seu e-mail" required>
+                <label for="senha">Senha</label>
+                <input type="password" name="senha" id="senha" placeholder="Crie uma senha" required>
+                <label for="confirmar-senha">Confirmar senha</label>
+                <input type="password" name="confirmar-senha" id="confirmar-senha" placeholder="Digite a senha novamente" required>
+                
+                <label class="termos">
+                    <input type="checkbox" name="termos" required>
+                    Li e aceito os termos de uso
+                </label>
+
+                <button type="submit">Cadastrar</button>
+
+            </form>
+
+            <script>
+    document.getElementById('cadastro-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const nome = document.getElementById('nome').value;
+        const email = document.getElementById('email').value;
+        const senha = document.getElementById('senha').value;
+        const confirmarSenha = document.getElementById('confirmar-senha').value;
+
+        // Verifica se as senhas são iguais
+        if (senha !== confirmarSenha) {
+            alert('As senhas não são iguais!');
+            return;
+        }
+
+        // Salva os dados no navegador
+        localStorage.setItem('userNome', nome);
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userSenha', senha);
+
+        alert('Cadastro realizado com sucesso!');
+        window.location.href = 'login.html';
+    });
+</script>
+
+            <p class="login-link">
+                Já tem uma conta?
+                <a href="login.html">Entrar</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>

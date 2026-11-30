@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Configurações - Gestão de Vendas</title>
+
+    <link rel="stylesheet" href="../css/configuracoes.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Grupo Império</h2>
+                <p>Gestão de Vendas</p>
+            </div>
+
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="vendas.html">Vendas</a>
+                <a href="estoque.html">Estoque</a>
+                <a href="relatorios.html">Relatórios</a>
+                <a href="configuracoes.html" class="active">Configurações</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Usuário conectado</p>
+                <b>Administrador</b>
+                <a href="login.html">Sair do sistema</a>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- CABEÇALHO -->
+            <header class="topbar">
+
+                <button
+                    type="button"
+                    class="btn-menu"
+                    id="btn-menu"
+                    aria-label="Fechar menu"
+                    aria-expanded="true">
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Configurações</h1>
+                    <p>Gerencie as preferências e informações do sistema.</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">A</div>
+
+                    <div>
+                        <b>Administrador</b>
+                        <p>Gestor</p>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- DADOS DA EMPRESA -->
+            <section class="panel settings-section">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Dados da empresa</h2>
+                        <p>Informações principais da organização.</p>
+                    </div>
+                </div>
+
+                <form class="settings-form" id="form-empresa">
+
+                    <div class="form-group">
+                        <label for="company-name">Nome da empresa</label>
+                        <input
+                            type="text"
+                            id="company-name"
+                            placeholder="Nome da empresa"
+                            value="Grupo Império">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company-email">E-mail</label>
+                        <input
+                            type="email"
+                            id="company-email"
+                            placeholder="empresa@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company-phone">Telefone</label>
+                        <input
+                            type="tel"
+                            id="company-phone"
+                            placeholder="(00) 00000-0000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company-document">CNPJ</label>
+                        <input
+                            type="text"
+                            id="company-document"
+                            placeholder="00.000.000/0000-00">
+                    </div>
+
+                    <!-- LOGO DA EMPRESA -->
+                    <div class="form-group company-logo-group">
+
+                        <label>Logo da empresa</label>
+
+                        <div class="company-logo-upload">
+
+                            <div class="company-logo-preview"
+                                id="company-logo-preview-container">
+
+                                <span id="company-logo-placeholder">
+                                    Logo
+                                </span>
+
+                                <img
+                                    src=""
+                                    alt="Logo da empresa"
+                                    id="company-logo-image"
+                                    hidden>
+
+                            </div>
+
+                            <div class="company-logo-controls">
+
+                                <p>
+                                    Adicione a imagem ou logo do seu estabelecimento.
+                                </p>
+
+                                <label
+                                    for="company-logo-input"
+                                    class="btn-upload-logo">
+                                    Selecionar imagem
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="company-logo-input"
+                                    accept="image/png, image/jpeg, image/webp"
+                                    hidden>
+
+                                <button
+                                    type="button"
+                                    id="btn-remover-logo"
+                                    class="btn-remove-logo"
+                                    hidden>
+                                    Remover imagem
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- PREFERÊNCIAS -->
+            <section class="panel settings-section">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Preferências do sistema</h2>
+                        <p>Personalize algumas opções de funcionamento.</p>
+                    </div>
+                </div>
+
+                <div class="preference-list">
+
+                    <div class="preference-item">
+                        <div>
+                            <b>Notificações de estoque</b>
+                            <p>Receber avisos quando produtos estiverem com estoque baixo.</p>
+                        </div>
+
+                        <input
+                            type="checkbox"
+                            id="notificacao-estoque"
+                            checked>
+                    </div>
+
+                    <div class="preference-item">
+                        <div>
+                            <b>Notificações de vendas</b>
+                            <p>Receber avisos sobre novas vendas realizadas.</p>
+                        </div>
+
+                        <input
+                            type="checkbox"
+                            id="notificacao-vendas"
+                            checked>
+                    </div>
+
+                    <div class="preference-item">
+                        <div>
+                            <b>Relatórios automáticos</b>
+                            <p>Ativar a exibição de resumos periódicos.</p>
+                        </div>
+
+                        <input
+                            type="checkbox"
+                            id="relatorios-automaticos">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SEGURANÇA -->
+            <section class="panel settings-section">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Segurança</h2>
+                        <p>Gerencie as informações de acesso.</p>
+                    </div>
+                </div>
+
+                <form class="settings-form" id="form-seguranca">
+
+                    <div class="form-group">
+                        <label for="current-password">Senha atual</label>
+                        <input
+                            type="password"
+                            id="current-password"
+                            placeholder="Digite sua senha atual"
+                            autocomplete="current-password">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-password">Nova senha</label>
+                        <input
+                            type="password"
+                            id="new-password"
+                            placeholder="Digite a nova senha"
+                            autocomplete="new-password">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password">Confirmar nova senha</label>
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            placeholder="Confirme sua nova senha"
+                            autocomplete="new-password">
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- AÇÕES -->
+            <div class="settings-actions">
+
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="btn-cancelar-configuracoes">
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-primary"
+                    id="btn-salvar-configuracoes">
+                    Salvar alterações
+                </button>
+
+            </div>
+
+            <!-- RODAPÉ -->
+            <footer class="footer">
+                Sistema de Gestão de Vendas - Grupo Império
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/configuracoes.js"></script>
+
+</body>
+</html>

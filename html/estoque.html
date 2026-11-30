@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque - Gestão de Vendas</title>
+    <link rel="stylesheet" href="../css/estoque.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Grupo Império</h2>
+                <p>Gestão de Vendas</p>
+            </div>
+
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="vendas.html">Vendas</a>
+                <a href="estoque.html" class="active">Estoque</a>
+                <a href="relatorios.html">Relatórios</a>
+                <a href="configuracoes.html">Configurações</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Usuário conectado</p>
+                <b>Administrador</b>
+                <a href="login.html">Sair do sistema</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <button
+                    type="button"
+                    class="btn-menu"
+                    id="btn-menu"
+                    aria-label="Fechar menu"
+                    aria-expanded="true"
+                >
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Estoque</h1>
+                    <p>Controle e acompanhe os produtos disponíveis.</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <b>Administrador</b>
+                        <p>Gestor</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="quick-actions">
+                <button type="button" class="btn-primary" id="btn-entrada">
+                    + Entrada de produtos
+                </button>
+
+                <button type="button" class="btn-secondary" id="btn-saida">
+                    - Saída de produtos
+                </button>
+            </section>
+
+            <section class="panel" id="painel-movimentacao" hidden>
+                <div class="panel-header">
+                    <div>
+                        <h2 id="titulo-movimentacao">Movimentar estoque</h2>
+                        <p>Informe o produto e a quantidade da movimentação.</p>
+                    </div>
+                </div>
+
+                <form id="form-movimentacao">
+                    <div class="filter-group">
+                        <label for="tipo-movimentacao">Tipo de movimentação</label>
+                        <select id="tipo-movimentacao" required>
+                            <option value="">Selecione</option>
+                            <option value="entrada">Entrada</option>
+                            <option value="saida">Saída</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="produto-movimentacao">Produto</label>
+                        <select id="produto-movimentacao" required>
+                            <option value="">Selecione um produto</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="quantidade-movimentacao">Quantidade</label>
+                        <input
+                            type="number"
+                            id="quantidade-movimentacao"
+                            min="1"
+                            step="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="observacao-movimentacao">Observação</label>
+                        <input
+                            type="text"
+                            id="observacao-movimentacao"
+                            placeholder="Motivo da movimentação (opcional)"
+                        >
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            Confirmar movimentação
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="btn-cancelar-movimentacao"
+                        >
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <p>Total de produtos</p>
+                    <h2 id="total-produtos">0</h2>
+                    <span class="stat-note">Produtos cadastrados</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Unidades disponíveis</p>
+                    <h2 id="total-unidades">0</h2>
+                    <span class="stat-note">Quantidade em estoque</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Estoque baixo</p>
+                    <h2 id="estoque-baixo">0</h2>
+                    <span class="stat-note">Produtos que precisam de atenção</span>
+                </div>
+
+                <div class="stat-card warning-card">
+                    <p>Produtos esgotados</p>
+                    <h2 id="produtos-esgotados">0</h2>
+                    <span class="stat-note">Sem unidades disponíveis</span>
+                </div>
+            </section>
+
+            <section class="panel filter-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Consultar estoque</h2>
+                        <p>Pesquise e filtre os produtos cadastrados.</p>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="search">Pesquisar produto</label>
+                        <input
+                            type="text"
+                            id="search"
+                            placeholder="Nome ou código do produto"
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="category">Categoria</label>
+                        <select id="category">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="stock-status">Situação</label>
+                        <select id="stock-status">
+                            <option value="">Todas</option>
+                            <option value="available">Disponível</option>
+                            <option value="low">Estoque baixo</option>
+                            <option value="empty">Esgotado</option>
+                        </select>
+                    </div>
+
+                    <button
+                        class="btn-primary btn-filtrar"
+                        type="button"
+                        id="btn-filtrar-estoque"
+                    >
+                        Filtrar
+                    </button>
+                </div>
+            </section>
+
+            <section class="panel stock-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Produtos em estoque</h2>
+                        <p>Acompanhe as quantidades e situações dos produtos.</p>
+                    </div>
+
+                    <span class="period-label" id="contador-produtos">
+                        0 produtos
+                    </span>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Quantidade</th>
+                                <th>Preço unitário</th>
+                                <th>Situação</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-estoque"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Histórico de movimentações</h2>
+                        <p>Consulte as entradas e saídas de produtos.</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Produto</th>
+                                <th>Tipo</th>
+                                <th>Quantidade</th>
+                                <th>Observação</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-movimentacoes"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="footer">
+                Sistema de Gestão de Vendas - Grupo Império
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/estoque.js"></script>
+
+</body>
+</html>

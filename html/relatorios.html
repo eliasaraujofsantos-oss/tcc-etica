@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Relatórios - Gestão de Vendas</title>
+
+    <link rel="stylesheet" href="../css/relatorios.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Grupo Império</h2>
+                <p>Gestão de Vendas</p>
+            </div>
+
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="vendas.html">Vendas</a>
+                <a href="estoque.html">Estoque</a>
+                <a href="relatorios.html" class="active">Relatórios</a>
+                <a href="configuracoes.html">Configurações</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Usuário conectado</p>
+                <b>Administrador</b>
+                <a href="login.html">Sair do sistema</a>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- CABEÇALHO -->
+            <header class="topbar">
+
+                <button
+                    type="button"
+                    class="btn-menu"
+                    id="btn-menu"
+                    aria-label="Fechar menu"
+                    aria-expanded="true">
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Relatórios</h1>
+                    <p>Acompanhe os resultados e o desempenho do seu negócio.</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">A</div>
+
+                    <div>
+                        <b>Administrador</b>
+                        <p>Gestor</p>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- FILTRO DE PERÍODO -->
+            <section class="panel report-filter">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Período do relatório</h2>
+                        <p>Selecione o período que deseja analisar.</p>
+                    </div>
+                </div>
+
+                <div class="filters">
+
+                    <div class="filter-group">
+                        <label for="start-date">Data inicial</label>
+                        <input type="date" id="start-date">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="end-date">Data final</label>
+                        <input type="date" id="end-date">
+                    </div>
+
+                    <button
+                        class="btn-primary"
+                        type="button"
+                        id="btn-gerar-relatorio">
+                        Gerar relatório
+                    </button>
+
+                    <button
+                        class="btn-secondary"
+                        type="button"
+                        id="btn-exportar-relatorio">
+                        Exportar
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- INDICADORES -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Faturamento total</p>
+                    <h2 id="faturamento-total">R$ 0,00</h2>
+                    <span class="stat-note">Valor total em vendas concluídas</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Vendas realizadas</p>
+                    <h2 id="vendas-realizadas">0</h2>
+                    <span class="stat-note">Total de vendas concluídas</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Ticket médio</p>
+                    <h2 id="ticket-medio">R$ 0,00</h2>
+                    <span class="stat-note">Valor médio por venda</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Crescimento</p>
+                    <h2 id="crescimento">0%</h2>
+                    <span class="stat-note">Em relação ao período anterior</span>
+                </div>
+
+            </section>
+
+            <!-- GRÁFICOS E ANÁLISES -->
+            <section class="reports-grid">
+
+                <!-- FATURAMENTO MENSAL -->
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Faturamento mensal</h2>
+                            <p>Desempenho financeiro ao longo dos meses.</p>
+                        </div>
+
+                        <span class="period-label" id="ano-grafico">Ano atual</span>
+
+                    </div>
+
+                    <div class="chart" id="grafico-mensal">
+                        <p>Carregando dados do gráfico...</p>
+                    </div>
+
+                </div>
+
+                <!-- PRODUTOS MAIS VENDIDOS -->
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Produtos mais vendidos</h2>
+                            <p>Produtos com maior quantidade comercializada.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="product-ranking" id="ranking-produtos">
+                        <p>Carregando produtos...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RESUMO FINANCEIRO -->
+            <section class="panel summary-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Resumo financeiro</h2>
+                        <p>Visão geral dos resultados comerciais.</p>
+                    </div>
+
+                </div>
+
+                <div class="summary-grid">
+
+                    <div class="summary-item">
+                        <p>Receita bruta</p>
+                        <strong id="receita-bruta">R$ 0,00</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <p>Vendas canceladas</p>
+                        <strong id="vendas-canceladas">R$ 0,00</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <p>Vendas pendentes</p>
+                        <strong id="vendas-pendentes">R$ 0,00</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <p>Receita líquida</p>
+                        <strong id="receita-liquida">R$ 0,00</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+            <footer class="footer">
+                Sistema de Gestão de Vendas - Grupo Império
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/relatorios.js"></script>
+
+</body>
+</html>

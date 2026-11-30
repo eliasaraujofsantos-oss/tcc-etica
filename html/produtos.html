@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produtos - Gestão de Vendas</title>
+
+    <link rel="stylesheet" href="../css/produtos.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Grupo Império</h2>
+                <p>Gestão de Vendas</p>
+            </div>
+
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="produtos.html" class="active">Produtos</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="vendas.html">Vendas</a>
+                <a href="estoque.html">Estoque</a>
+                <a href="relatorios.html">Relatórios</a>
+                <a href="configuracoes.html">Configurações</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Usuário conectado</p>
+                <strong>Administrador</strong>
+                <a href="login.html">Sair da conta</a>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- CABEÇALHO -->
+            <header class="topbar">
+
+                <button
+                    type="button"
+                    class="btn-menu"
+                    id="btn-menu"
+                    aria-label="Fechar menu"
+                    aria-expanded="true">
+                    ☰
+                </button>
+
+                <div class="page-heading">
+                    <h1>Produtos</h1>
+                    <p>Gerencie os produtos do seu negócio.</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">A</div>
+
+                    <div>
+                        <strong>Administrador</strong>
+                        <p>Gestor</p>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- INDICADORES DINÂMICOS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <p>Total de produtos</p>
+                    <h2 id="total-produtos">0</h2>
+                    <span class="stat-note">Produtos cadastrados</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Produtos ativos</p>
+                    <h2 id="produtos-ativos">0</h2>
+                    <span class="stat-note">Com estoque acima de 5 unidades</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Valor em estoque</p>
+                    <h2 id="valor-estoque">R$ 0,00</h2>
+                    <span class="stat-note">Valor calculado pelo preço e quantidade</span>
+                </article>
+
+                <article class="stat-card warning-card">
+                    <p>Estoque baixo</p>
+                    <h2 id="estoque-baixo">0</h2>
+                    <span class="stat-note">Precisam de reposição</span>
+                </article>
+
+            </section>
+
+            <!-- LISTAGEM DE PRODUTOS -->
+            <section class="panel products-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Lista de produtos</h2>
+                        <p>Consulte os produtos cadastrados no sistema.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        id="btn-novo-produto">
+                        + Novo produto
+                    </button>
+
+                </div>
+
+                <!-- FORMULÁRIO -->
+                <form id="form-produto" hidden>
+
+                    <h2>Cadastrar produto</h2>
+
+                    <label for="nome-produto">Nome do produto</label>
+                    <input type="text" id="nome-produto" required>
+
+                    <label for="categoria-produto">Categoria</label>
+
+                    <select id="categoria-produto" required>
+                        <option value="">Selecione</option>
+                        <option value="Casa">Casa</option>
+                        <option value="Cozinha">Cozinha</option>
+                        <option value="Organização">Organização</option>
+                        <option value="Limpeza">Limpeza</option>
+                    </select>
+
+                    <label for="preco-produto">Preço</label>
+                    <input
+                        type="number"
+                        id="preco-produto"
+                        min="0.01"
+                        step="0.01"
+                        required>
+
+                    <label for="estoque-produto">Quantidade em estoque</label>
+                    <input
+                        type="number"
+                        id="estoque-produto"
+                        min="0"
+                        step="1"
+                        required>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn-primary">
+                            Salvar produto
+                        </button>
+
+                        <button
+                            type="button"
+                            id="btn-cancelar-produto"
+                            class="btn-secondary">
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <!-- PESQUISA E FILTROS -->
+                <div class="filters">
+
+                    <div class="search-box">
+                        <label for="pesquisa">Pesquisar produto</label>
+
+                        <input
+                            type="search"
+                            id="pesquisa"
+                            placeholder="Nome ou código do produto">
+                    </div>
+
+                    <div class="category-box">
+                        <label for="categoria">Categoria</label>
+
+                        <select id="categoria">
+                            <option value="">Todas as categorias</option>
+                            <option value="casa">Casa</option>
+                            <option value="cozinha">Cozinha</option>
+                            <option value="organizacao">Organização</option>
+                            <option value="limpeza">Limpeza</option>
+                        </select>
+                    </div>
+
+                    <div class="status-box">
+                        <label for="status-filtro">Situação</label>
+
+                        <select id="status-filtro">
+                            <option value="">Todas as situações</option>
+                            <option value="ativo">Ativo</option>
+                            <option value="baixo">Estoque baixo</option>
+                            <option value="inativo">Inativo</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- TABELA -->
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Preço</th>
+                                <th>Estoque</th>
+                                <th>Situação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-produtos"></tbody>
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <p>Produtos cadastrados no sistema</p>
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+            <footer class="footer">
+                <p>Grupo Império — Sistema de Gestão de Vendas</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/produtos.js"></script>
+
+</body>
+</html>

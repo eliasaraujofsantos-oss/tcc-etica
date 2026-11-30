@@ -1,0 +1,487 @@
+
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f6f8;
+    color: #222222;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   ESTRUTURA PRINCIPAL
+========================================== */
+
+.dashboard {
+    min-height: 100vh;
+    display: block;
+}
+
+/* ==========================================
+   CONTEÚDO PRINCIPAL
+========================================== */
+
+.main-content {
+    width: auto;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 32px;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.topbar h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: #777777;
+    font-size: 14px;
+}
+
+.page-heading {
+    margin-left: 55px;
+}
+
+/* ==========================================
+   PERFIL DO USUÁRIO
+========================================== */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-profile strong {
+    font-size: 14px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #222222;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* ==========================================
+   INDICADORES
+========================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.stat-card > p {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card span {
+    color: #888888;
+    font-size: 12px;
+}
+
+/* ==========================================
+   PAINEL DE GERENCIAMENTO
+========================================== */
+
+.panel {
+    min-width: 0;
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.clients-panel {
+    margin-bottom: 28px;
+}
+
+/* ==========================================
+   CABEÇALHO DO PAINEL
+========================================== */
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.panel-header h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.panel-header p {
+    color: #888888;
+    font-size: 13px;
+}
+
+/* ==========================================
+   FORMULÁRIO
+========================================== */
+
+#form-cliente {
+    margin-bottom: 26px;
+    padding: 22px;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    background-color: #fafafa;
+}
+
+#form-cliente[hidden] {
+    display: none;
+}
+
+#form-cliente h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+#form-cliente label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #555555;
+    margin: 14px 0 8px;
+}
+
+#form-cliente input,
+#form-cliente select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 13px;
+}
+
+#form-cliente input:focus,
+#form-cliente select:focus {
+    outline: 2px solid #999999;
+    outline-offset: 1px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    border: 1px solid #222222;
+    background-color: #222222;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.btn-primary:hover {
+    background-color: #444444;
+}
+
+.btn-secondary {
+    border: 1px solid #dddddd;
+    background-color: #ffffff;
+    color: #222222;
+}
+
+.btn-secondary:hover {
+    background-color: #eeeeee;
+}
+
+.btn-action {
+    padding: 8px 12px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-action:hover {
+    background-color: #eeeeee;
+}
+
+/* ==========================================
+   PESQUISA E FILTROS
+========================================== */
+
+.filters {
+    display: grid;
+    grid-template-columns: minmax(200px, 2fr) minmax(160px, 1fr);
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.filters > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.filters label {
+    color: #555555;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.filters input,
+.filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 13px;
+}
+
+.filters input:focus,
+.filters select:focus {
+    outline: 2px solid #999999;
+    outline-offset: 1px;
+}
+
+/* ==========================================
+   TABELA DE CLIENTES
+========================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 17px 14px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th {
+    background-color: #fafafa;
+    color: #777777;
+    font-weight: normal;
+}
+
+td {
+    color: #444444;
+}
+
+td strong {
+    color: #222222;
+}
+
+/* ==========================================
+   STATUS DOS CLIENTES
+========================================== */
+
+.status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.active-status {
+    background-color: #e1f5e7;
+    color: #216e39;
+}
+
+.inactive-status {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* ==========================================
+   RODAPÉ DA TABELA
+========================================== */
+
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    color: #888888;
+    font-size: 12px;
+}
+
+/* ==========================================
+   RODAPÉ DA PÁGINA
+========================================== */
+
+.footer {
+    text-align: center;
+    padding: 8px 0 20px;
+    color: #999999;
+    font-size: 12px;
+}
+
+/* ==========================================
+   TELAS MÉDIAS
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ==========================================
+   TABLETS E CELULARES
+========================================== */
+
+@media (max-width: 768px) {
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 45px;
+    }
+
+    .page-heading {
+        margin-left: 0;
+    }
+
+    .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* ==========================================
+   CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 14px;
+    }
+
+    .stats-grid,
+    .filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .btn-primary {
+        white-space: normal;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+}
+    

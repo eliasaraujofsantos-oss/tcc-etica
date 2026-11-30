@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vendas - Gestão de Vendas</title>
+
+    <link rel="stylesheet" href="../css/vendas.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Grupo Império</h2>
+                <p>Gestão de Vendas</p>
+            </div>
+
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="vendas.html" class="active">Vendas</a>
+                <a href="estoque.html">Estoque</a>
+                <a href="relatorios.html">Relatórios</a>
+                <a href="configuracoes.html">Configurações</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Usuário conectado</p>
+                <b>Administrador</b>
+                <a href="login.html">Sair do sistema</a>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- CABEÇALHO -->
+            <header class="topbar">
+
+                <button
+                    type="button"
+                    class="btn-menu"
+                    id="btn-menu"
+                    aria-label="Fechar menu"
+                    aria-expanded="true"
+                >
+                    ☰
+                </button>
+
+                <div class="page-heading">
+                    <h1>Vendas</h1>
+                    <p>Gerencie e acompanhe as vendas do seu negócio.</p>
+                </div>
+
+                <div class="user-profile">
+
+                    <div class="avatar">A</div>
+
+                    <div>
+                        <b>Administrador</b>
+                        <p>Gestor</p>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- AÇÕES RÁPIDAS -->
+            <section class="quick-actions">
+
+                <button type="button" class="btn-primary" id="btn-nova-venda">
+                    + Nova venda
+                </button>
+
+                <button type="button" class="btn-secondary" id="btn-exportar-vendas">
+                    Exportar vendas
+                </button>
+
+            </section>
+
+            <!-- FORMULÁRIO DE NOVA VENDA -->
+            <section class="panel sale-form-panel" id="formulario-venda" hidden>
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Registrar nova venda</h2>
+                        <p>Preencha os dados para registrar uma venda.</p>
+                    </div>
+                </div>
+
+                <form id="form-venda">
+
+                    <div class="sale-fields">
+
+                        <div class="filter-group">
+                            <label for="cliente-venda">Cliente</label>
+
+                            <select id="cliente-venda" required>
+                                <option value="">Selecione um cliente</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="produto-venda">Produto</label>
+
+                            <select id="produto-venda">
+                                <option value="">Selecione um produto</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="quantidade-venda">Quantidade</label>
+
+                            <input
+                                type="number"
+                                id="quantidade-venda"
+                                min="1"
+                                value="1"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        id="btn-adicionar-item"
+                    >
+                        Adicionar produto
+                    </button>
+
+                    <h3 class="sale-items-title">Produtos da venda</h3>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Quantidade</th>
+                                    <th>Preço unitário</th>
+                                    <th>Subtotal</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="itens-venda"></tbody>
+                        </table>
+                    </div>
+
+                    <h3 id="total-venda" class="sale-total">
+                        Total: R$ 0,00
+                    </h3>
+
+                    <div class="sale-fields">
+
+                        <div class="filter-group">
+                            <label for="pagamento-venda">Forma de pagamento</label>
+
+                            <select id="pagamento-venda" required>
+                                <option value="">Selecione uma forma de pagamento</option>
+                                <option value="pix">Pix</option>
+                                <option value="dinheiro">Dinheiro</option>
+                                <option value="cartao de credito">Cartão de crédito</option>
+                                <option value="cartao de debito">Cartão de débito</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="situacao-venda">Status da venda</label>
+
+                            <select id="situacao-venda" required>
+                                <option value="">Selecione o status</option>
+                                <option value="concluida">Concluída</option>
+                                <option value="pendente">Pendente</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn-primary">
+                            Registrar venda
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="btn-cancelar-venda"
+                        >
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- INDICADORES -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <p>Vendas de hoje</p>
+                    <h2 id="vendas-hoje">R$ 0,00</h2>
+                    <span class="stat-note">Vendas registradas hoje</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Vendas do mês</p>
+                    <h2 id="vendas-mes">R$ 0,00</h2>
+                    <span class="stat-note">Faturamento mensal</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Total de vendas</p>
+                    <h2 id="total-vendas">0</h2>
+                    <span class="stat-note">Vendas realizadas</span>
+                </article>
+
+                <article class="stat-card warning-card">
+                    <p>Vendas pendentes</p>
+                    <h2 id="vendas-pendentes">0</h2>
+                    <span class="stat-note">Precisam de atenção</span>
+                </article>
+
+            </section>
+
+            <!-- FILTROS -->
+            <section class="panel filter-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Filtrar vendas</h2>
+                        <p>Pesquise vendas utilizando os filtros abaixo.</p>
+                    </div>
+                </div>
+
+                <div class="filters">
+
+                    <div class="filter-group">
+                        <label for="pesquisa-venda">Pesquisar</label>
+
+                        <input
+                            type="text"
+                            id="pesquisa-venda"
+                            placeholder="Número ou cliente"
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="data-venda">Data</label>
+                        <input type="date" id="data-venda">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="status-filtro-venda">Status</label>
+
+                        <select id="status-filtro-venda">
+                            <option value="">Todos</option>
+                            <option value="concluida">Concluída</option>
+                            <option value="pendente">Pendente</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </div>
+
+                    <button
+                        class="btn-primary"
+                        type="button"
+                        id="btn-filtrar-vendas"
+                    >
+                        Filtrar
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- HISTÓRICO DE VENDAS -->
+            <section class="panel sales-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Histórico de vendas</h2>
+                        <p>Acompanhe todas as movimentações registradas.</p>
+                    </div>
+
+                    <span class="period-label">Todas as vendas</span>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Venda</th>
+                                <th>Cliente</th>
+                                <th>Data</th>
+                                <th>Pagamento</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-vendas"></tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+            <footer class="footer">
+                Sistema de Gestão de Vendas - Grupo Império
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/vendas.js"></script>
+
+</body>
+</html>

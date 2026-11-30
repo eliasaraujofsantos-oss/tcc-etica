@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clientes - Gestão de Vendas</title>
+
+    <link rel="stylesheet" href="../css/clientes.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Grupo Império</h2>
+                <p>Gestão de Vendas</p>
+            </div>
+
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="clientes.html" class="active">Clientes</a>
+                <a href="vendas.html">Vendas</a>
+                <a href="estoque.html">Estoque</a>
+                <a href="relatorios.html">Relatórios</a>
+                <a href="configuracoes.html">Configurações</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Usuário conectado</p>
+                <strong>Administrador</strong>
+                <a href="login.html">Sair do sistema</a>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- CABEÇALHO -->
+            <header class="topbar">
+
+                <button
+                    type="button"
+                    class="btn-menu"
+                    id="btn-menu"
+                    aria-label="Fechar menu"
+                    aria-expanded="true"
+                >
+                    ☰
+                </button>
+
+                <div class="page-heading">
+                    <h1>Clientes</h1>
+                    <p>Gerencie os clientes cadastrados no sistema.</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">A</div>
+
+                    <div>
+                        <strong>Administrador</strong>
+                        <p>Gestor</p>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- INDICADORES -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <p>Total de clientes</p>
+                    <h2 id="total-clientes">128</h2>
+                    <span>Clientes cadastrados</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Clientes ativos</p>
+                    <h2 id="clientes-ativos">115</h2>
+                    <span>Com cadastro ativo</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Clientes inativos</p>
+                    <h2 id="clientes-inativos">13</h2>
+                    <span>Sem atividade recente</span>
+                </article>
+
+            </section>
+
+            <!-- GERENCIAMENTO DE CLIENTES -->
+            <section class="panel clients-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Gerenciar clientes</h2>
+                        <p>Consulte e organize seus clientes cadastrados.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        id="btn-novo-cliente"
+                    >
+                        + Novo cliente
+                    </button>
+
+                </div>
+
+                <!-- FORMULÁRIO -->
+                <form id="form-cliente" hidden>
+
+                    <h2>Cadastrar cliente</h2>
+
+                    <label for="nome-cliente">Nome completo do cliente</label>
+                    <input type="text" id="nome-cliente" required>
+
+                    <label for="email-cliente">E-mail do cliente</label>
+                    <input type="email" id="email-cliente" required>
+
+                    <label for="telefone-cliente">Telefone</label>
+                    <input type="tel" id="telefone-cliente" required>
+
+                    <label for="situacao-cliente">Situação</label>
+
+                    <select id="situacao-cliente" required>
+                        <option value="ativo">Ativo</option>
+                        <option value="inativo">Inativo</option>
+                    </select>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn-primary">
+                            Salvar cliente
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="btn-cancelar-cliente"
+                        >
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <!-- PESQUISA E FILTROS -->
+                <div class="filters">
+
+                    <div class="search-box">
+
+                        <label for="pesquisa-cliente">Pesquisar cliente</label>
+
+                        <input
+                            type="search"
+                            id="pesquisa-cliente"
+                            placeholder="Nome ou e-mail do cliente"
+                        >
+
+                    </div>
+
+                    <div class="status-box">
+
+                        <label for="status-cliente">Situação</label>
+
+                        <select id="status-cliente">
+                            <option value="">Todos os clientes</option>
+                            <option value="ativo">Ativos</option>
+                            <option value="inativo">Inativos</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- TABELA -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Telefone</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-clientes"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <p id="resumo-clientes">Carregando clientes...</p>
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+            <footer class="footer">
+                <p>Grupo Império — Sistema de Gestão de Vendas</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/clientes.js"></script>
+
+</body>
+</html>

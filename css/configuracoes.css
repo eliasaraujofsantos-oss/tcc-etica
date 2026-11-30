@@ -1,0 +1,552 @@
+
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f6f8;
+    color: #222222;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   ESTRUTURA PRINCIPAL
+========================================== */
+
+.dashboard {
+    display: block;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   CONTEÚDO PRINCIPAL
+========================================== */
+
+.main-content {
+    width: auto;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 32px;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    margin-bottom: 28px;
+    padding-left: 52px;
+}
+
+.topbar h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: #777777;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* ==========================================
+   PERFIL DO USUÁRIO
+========================================== */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-profile b {
+    font-size: 14px;
+}
+
+.user-profile p {
+    margin-top: 4px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+
+    background-color: #222222;
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* ==========================================
+   PAINÉIS DE CONFIGURAÇÕES
+========================================== */
+
+.settings-section {
+    margin-bottom: 24px;
+}
+
+.panel {
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 24px;
+    min-width: 0;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.panel-header h2 {
+    font-size: 18px;
+}
+
+.panel-header p {
+    color: #777777;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* ==========================================
+   FORMULÁRIOS
+========================================== */
+
+.settings-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #555555;
+}
+
+.form-group input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+
+    background-color: #ffffff;
+    color: #444444;
+
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #777777;
+    outline: 2px solid #eeeeee;
+}
+
+/* ==========================================
+   LOGO DA EMPRESA
+========================================== */
+
+.company-logo-group {
+    grid-column: 1 / -1;
+    padding: 20px;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    background-color: #fafafa;
+}
+
+.company-logo-group > label {
+    font-size: 14px;
+    color: #333333;
+}
+
+.company-logo-upload {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 12px;
+}
+
+/* PRÉ-VISUALIZAÇÃO */
+
+.company-logo-preview {
+    width: 140px;
+    height: 140px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border: 2px dashed #cccccc;
+    border-radius: 14px;
+
+    background-color: #ffffff;
+
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.company-logo-preview:hover {
+    border-color: #777777;
+    background-color: #fafafa;
+}
+
+.company-logo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+}
+
+.company-logo-preview img[hidden] {
+    display: none;
+}
+
+/* ESPAÇO VAZIO DA LOGO */
+
+#company-logo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px;
+
+    color: #999999;
+    font-size: 12px;
+    text-align: center;
+}
+
+#company-logo-placeholder[hidden] {
+    display: none;
+}
+
+#company-logo-placeholder::before {
+    content: "▧";
+    font-size: 36px;
+    color: #bbbbbb;
+}
+
+/* CONTROLES DA LOGO */
+
+.company-logo-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.company-logo-controls p {
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* INPUT DE ARQUIVO */
+
+#company-logo-input {
+    display: none;
+}
+
+/* BOTÃO DE SELECIONAR IMAGEM */
+
+.btn-upload-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 11px 16px;
+
+    border: 1px solid #222222;
+    border-radius: 8px;
+
+    background-color: #222222;
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+.btn-upload-logo:hover {
+    background-color: #444444;
+}
+
+/* BOTÃO REMOVER LOGO */
+
+.btn-remove-logo {
+    padding: 9px 14px;
+
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+
+    background-color: #ffffff;
+    color: #b42318;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-remove-logo:hover {
+    background-color: #fff1f0;
+    border-color: #e5aaaa;
+}
+
+.btn-remove-logo[hidden] {
+    display: none;
+}
+
+/* ==========================================
+   PREFERÊNCIAS
+========================================== */
+
+.preference-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.preference-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.preference-item:last-child {
+    border-bottom: none;
+}
+
+.preference-item b {
+    font-size: 14px;
+}
+
+.preference-item p {
+    color: #777777;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.preference-item input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: #222222;
+}
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 18px;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: #222222;
+    color: #ffffff;
+    border: 1px solid #222222;
+}
+
+.btn-primary:hover {
+    background-color: #444444;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #dddddd;
+}
+
+.btn-secondary:hover {
+    background-color: #eeeeee;
+}
+
+/* ==========================================
+   RODAPÉ
+========================================== */
+
+.footer {
+    text-align: center;
+    padding: 28px 0 20px;
+    color: #888888;
+    font-size: 12px;
+}
+
+/* ==========================================
+   TELAS MÉDIAS
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .settings-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 768px) {
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 45px;
+        padding-left: 0;
+    }
+
+    .topbar h1 {
+        font-size: 26px;
+    }
+
+    .user-profile {
+        align-self: flex-end;
+    }
+
+}
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 14px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .settings-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .company-logo-group {
+        padding: 14px;
+    }
+
+    .company-logo-upload {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .company-logo-preview {
+        width: 120px;
+        height: 120px;
+    }
+
+    .company-logo-controls {
+        width: 100%;
+    }
+
+    .btn-upload-logo,
+    .btn-remove-logo {
+        width: 100%;
+    }
+
+    .preference-item {
+        align-items: flex-start;
+    }
+
+    .settings-actions {
+        flex-direction: column-reverse;
+    }
+
+    .settings-actions button {
+        width: 100%;
+    }
+
+}

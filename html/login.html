@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema de Gestão de Vendas</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <!-- Biblioteca oficial do Google para abrir o seletor de contas Gmail -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>Login</h1>
+
+            <div>
+                <!-- Espaço reservado para a logo -->
+            </div>
+
+            <h2>Bem-vindo</h2>
+            <p>Insira seus dados para acessar sua conta</p>
+
+            <form id="login-form">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="Ex: seu.email@gmail.com" required>
+
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+
+                <button type="submit">Entrar</button>
+            </form>
+
+            <p>ou entrar com</p>
+
+            <!-- Botão oficial do Google: usa o mesmo Client ID onde autorizaste http://127.0.0.1:5500 -->
+            <div id="g_id_onload"
+                 data-client_id="513529339709-0jm9nnvdaio3irhaq408ir9r3njr3ch3.apps.googleusercontent.com"
+                 data-callback="handleGoogleLogin"
+                 data-auto_prompt="false">
+            </div>
+
+            <div class="g_id_signin"
+                 data-type="standard"
+                 data-size="large"
+                 data-theme="outline"
+                 data-text="signin_with"
+                 data-shape="rectangular"
+                 data-logo_alignment="left">
+            </div>
+
+            <p>Não tenho uma conta?
+                <a href="cadastro.html">Cadastre-se</a>
+            </p>
+        </section>
+    </main>
+
+    <script>
+        // APENAS este e-mail entra como ADM; qualquer outro entra como "cliente"
+        const EMAILS_ADM = [
+            "eliasaraujo.f.santos@gmail.com"
+        ];
+
+        function definirCargoUsuario(email) {
+            const emailLimpo = (email || "").trim().toLowerCase();
+            return EMAILS_ADM.includes(emailLimpo) ? "admin" : "cliente";
+        }
+
+        function concluirLogin({ email, name, picture }) {
+            const role = definirCargoUsuario(email);
+
+            localStorage.setItem("isLoggedIn", "true");
+            localStorage.setItem("userEmail", email);
+            localStorage.setItem("userRole", role); // 'admin' ou 'cliente'
+
+            if (name) localStorage.setItem("userName", name);
+            if (picture) localStorage.setItem("userPicture", picture);
+
+            window.location.href = "dashboard.html";
+        }
+
+        // Login tradicional com e-mail e senha
+        document.getElementById("login-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const emailDigitado = document.getElementById("email").value.trim().toLowerCase();
+            const senhaDigitada = document.getElementById("senha").value;
+
+            const emailSalvo = (localStorage.getItem("userEmail") || "").trim().toLowerCase();
+            const senhaSalva = localStorage.getItem("userSenha");
+
+            if (emailDigitado === emailSalvo && senhaDigitada === senhaSalva) {
+                concluirLogin({
+                    email: emailDigitado,
+                    name: localStorage.getItem("userName") || ""
+                });
+            } else {
+                alert("E-mail ou senha incorretos! O acesso foi negado.");
+            }
+        });
+
+        // Função executada automaticamente depois que escolhes o Gmail
+        async function handleGoogleLogin(response) {
+            const base64Url = response.credential.split(".")[1];
+            const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+            const dadosUsuario = JSON.parse(
+                decodeURIComponent(
+                    atob(base64)
+                        .split("")
+                        .map(function (c) {
+                            return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+                        })
+                        .join("")
+                )
+            );
+
+            if (window.firebaseAuthSignInWithGoogle) {
+                try {
+                    await window.firebaseAuthSignInWithGoogle(response.credential);
+                } catch (err) {
+                    console.error("Erro ao autenticar no Firebase:", err);
+                }
+            }
+
+            concluirLogin({
+                email: dadosUsuario.email,
+                name: dadosUsuario.name,
+                picture: dadosUsuario.picture
+            });
+        }
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithCredential
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCSSMvget6PFYFnIBmmyBmpNfMyyhtQxGU",
+            authDomain: "tcc-gestao-623e7.firebaseapp.com",
+            projectId: "tcc-gestao-623e7",
+            storageBucket: "tcc-gestao-623e7.firebasestorage.app",
+            messagingSenderId: "820682250821",
+            appId: "1:820682250821:web:f735d7acc8bf0e351ee12c",
+            measurementId: "G-3X0SPYG914"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        window.firebaseAuthSignInWithGoogle = async function (idToken) {
+            const credencial = GoogleAuthProvider.credential(idToken);
+            return await signInWithCredential(auth, credencial);
+        };
+    </script>
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithCredential
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCSSMvget6PFYFnIBmmyBmpNfMyyhtQxGU",
+        authDomain: "tcc-gestao-623e7.firebaseapp.com",
+        projectId: "tcc-gestao-623e7",
+        storageBucket: "tcc-gestao-623e7.firebasestorage.app",
+        messagingSenderId: "820682250821",
+        appId: "1:820682250821:web:f735d7acc8bf0e351ee12c",
+        measurementId: "G-3X0SPYG914"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    window.firebaseAuthSignInWithGoogle = async function (idToken) {
+        const credencial = GoogleAuthProvider.credential(idToken);
+        return await signInWithCredential(auth, credencial);
+    };
+</script>
+</body>
+</html> 

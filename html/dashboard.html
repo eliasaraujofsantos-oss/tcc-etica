@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Gestão de Vendas</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Grupo Império</h2>
+                <p>Gestão de Vendas</p>
+            </div>
+
+            <nav class="menu">
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="vendas.html">Vendas</a>
+                <a href="estoque.html">Estoque</a>
+                <a href="relatorios.html">Relatórios</a>
+                <a href="configuracoes.html">Configurações</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Usuário conectado</p>
+                <b>Administrador</b>
+                <a href="login.html">Sair da conta</a>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- CABEÇALHO -->
+            <header class="topbar">
+
+                <button
+                    type="button"
+                    class="btn-menu"
+                    id="btn-menu"
+                    aria-label="Fechar menu"
+                    aria-expanded="true"
+                >
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Confira o resumo do seu negócio.</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">A</div>
+
+                    <div>
+                        <b>Administrador</b>
+                        <p>Gestor</p>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- AÇÕES RÁPIDAS -->
+            <section class="quick-actions">
+
+                <a href="vendas.html" class="btn-primary">
+                    + Nova venda
+                </a>
+
+                <a href="produtos.html" class="btn-secondary">
+                    + Novo produto
+                </a>
+
+            </section>
+
+            <!-- INDICADORES -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <p>Faturamento do dia</p>
+                    <h2 id="faturamento-dia">R$ 0,00</h2>
+                    <span class="stat-note">Vendas registradas hoje</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Vendas do mês</p>
+                    <h2 id="faturamento-mes">R$ 0,00</h2>
+                    <span class="stat-note">Faturamento mensal</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Total de produtos</p>
+                    <h2 id="total-produtos">0</h2>
+                    <span class="stat-note">Produtos cadastrados</span>
+                </article>
+
+                <article class="stat-card warning-card">
+                    <p>Estoque baixo</p>
+                    <h2 id="total-estoque-baixo">0 produtos</h2>
+                    <span class="stat-note">Precisam de atenção</span>
+                </article>
+
+            </section>
+
+            <!-- ÁREA DE GRÁFICOS E ESTOQUE -->
+            <section class="middle-grid">
+
+                <!-- VISÃO DE VENDAS -->
+                <article class="panel sales-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Visão de vendas</h2>
+                            <p>Resumo das vendas dos últimos 7 dias.</p>
+                        </div>
+
+                        <span class="period-label">Últimos 7 dias</span>
+
+                    </div>
+
+                    <div class="chart" id="grafico-vendas">
+
+                        <div class="chart-row">
+                            <span>Seg</span>
+                            <div class="bar-track">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="chart-row">
+                            <span>Ter</span>
+                            <div class="bar-track">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="chart-row">
+                            <span>Qua</span>
+                            <div class="bar-track">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="chart-row">
+                            <span>Qui</span>
+                            <div class="bar-track">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="chart-row">
+                            <span>Sex</span>
+                            <div class="bar-track">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="chart-row">
+                            <span>Sáb</span>
+                            <div class="bar-track">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="chart-row">
+                            <span>Dom</span>
+                            <div class="bar-track">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- ATENÇÃO AO ESTOQUE -->
+                <article class="panel stock-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Atenção ao estoque</h2>
+                            <p>Produtos com poucas unidades em estoque.</p>
+                        </div>
+
+                    </div>
+
+                    <div id="lista-estoque-baixo">
+
+                        <p>Nenhum produto com estoque baixo.</p>
+
+                    </div>
+
+                    <a href="estoque.html" class="text-link">
+                        Consultar estoque
+                    </a>
+
+                </article>
+
+            </section>
+
+            <!-- VENDAS RECENTES -->
+            <section class="panel recent-sales">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Vendas recentes</h2>
+                        <p>Acompanhe as últimas movimentações.</p>
+                    </div>
+
+                    <a href="vendas.html" class="text-link">
+                        Ver todas →
+                    </a>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Venda</th>
+                                <th>Cliente</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-vendas-recentes">
+
+                            <tr>
+                                <td colspan="5">
+                                    Nenhuma venda registrada.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+            <footer class="footer">
+                <p>Grupo Império — Sistema de Gestão de Vendas</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- VERIFICAÇÃO DE AUTENTICAÇÃO -->
+    <script>
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+        const role = localStorage.getItem("userRole") || "cliente";
+
+        if (isLoggedIn !== "true") {
+            window.location.href = "login.html";
+        }
+
+        if (role !== "admin") {
+            document.querySelectorAll(".apenas-adm").forEach(function(elemento) {
+                elemento.style.display = "none";
+            });
+        }
+    </script>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/auth-guard.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>
